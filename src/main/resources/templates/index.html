@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('TravelPlanner - Зимнее приключение')}" ></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="winter-hero">
+        <div class="winter-hero__content">
+            <h1 class="winter-title">
+                <span class="winter-title__main">TravelPlanner</span>
+                <span class="winter-title__sub">Зимнее приключение</span>
+            </h1>
+            <div class="winter-hero__description">
+                Откройте для себя волшебство зимних маршрутов. От заснеженных гор до рождественских городов — 
+                планируйте свои идеальные зимние каникулы с нами.
+            </div>
+            <div class="winter-hero__actions">
+                <a th:href="@{/routes}" class="winter-button winter-button--primary">
+                    <span class="winter-button__icon">❄️</span>
+                    Исследовать маршруты
+                </a>
+                <a th:href="@{/login}" sec:authorize="!isAuthenticated()" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" class="winter-button winter-button--secondary">
+                    <span class="winter-button__icon">🔐</span>
+                    Войти в систему
+                </a>
+                <a th:href="@{/register}" sec:authorize="!isAuthenticated()" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" class="winter-button winter-button--outline">
+                    <span class="winter-button__icon">✨</span>
+                    Начать путешествие
+                </a>
+                <a th:href="@{/dashboard}" sec:authorize="isAuthenticated()" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" class="winter-button winter-button--primary">
+                    <span class="winter-button__icon">🏠</span>
+                    В личный кабинет
+                </a>
+            </div>
+        </div>
+        <div class="winter-hero__decorations">
+            <div class="snowflake snowflake--1">❄</div>
+            <div class="snowflake snowflake--2">❅</div>
+            <div class="snowflake snowflake--3">❆</div>
+            <div class="snowflake snowflake--4">*</div>
+            <div class="snowflake snowflake--5">·</div>
+        </div>
+    </div>
+
+    <div class="winter-features">
+        <h2 class="winter-section-title">Почему выбирают нас этой зимой</h2>
+        <div class="winter-features__grid">
+            <div class="winter-feature-card">
+                <div class="winter-feature-card__icon">🗺️</div>
+                <h3 class="winter-feature-card__title">Зимние маршруты</h3>
+                <p class="winter-feature-card__description">
+                    Эксклюзивные зимние направления: горнолыжные курорты, северное сияние, 
+                    рождественские ярмарки и многое другое.
+                </p>
+            </div>
+            <div class="winter-feature-card">
+                <div class="winter-feature-card__icon">⭐</div>
+                <h3 class="winter-feature-card__title">Избранное</h3>
+                <p class="winter-feature-card__description">
+                    Сохраняйте понравившиеся маршруты для быстрого доступа. 
+                    Ваша личная коллекция зимних приключений.
+                </p>
+            </div>
+            <div class="winter-feature-card">
+                <div class="winter-feature-card__icon">🏔️</div>
+                <h3 class="winter-feature-card__title">Горные приключения</h3>
+                <p class="winter-feature-card__description">
+                    Специальные предложения для любителей зимних видов спорта: 
+                    ски-туры, сноуборд, хели-ски и многое другое.
+                </p>
+            </div>
+            <div class="winter-feature-card">
+                <div class="winter-feature-card__icon">🔥</div>
+                <h3 class="winter-feature-card__title">Тёплые отели</h3>
+                <p class="winter-feature-card__description">
+                    Подбор уютных отелей с каминами, спа-зонами и зимними террасами 
+                    для максимального комфорта в холодное время года.
+                </p>
+            </div>
+            <div class="winter-feature-card">
+                <div class="winter-feature-card__icon">🚗</div>
+                <h3 class="winter-feature-card__title">Трансферы</h3>
+                <p class="winter-feature-card__description">
+                    Организация комфортных трансферов от аэропорта до отеля 
+                    на заснеженных дорогах с опытными водителями.
+                </p>
+            </div>
+            <div class="winter-feature-card">
+                <div class="winter-feature-card__icon">🛡️</div>
+                <h3 class="winter-feature-card__title">Страхование</h3>
+                <p class="winter-feature-card__description">
+                    Специальные зимние страховки для активного отдыха 
+                    с покрытием зимних видов спорта и экстренных ситуаций.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="winter-destinations">
+        <h2 class="winter-section-title">Популярные зимние направления</h2>
+        <div class="winter-destinations__grid">
+            <div class="winter-destination-card">
+                <div class="winter-destination-card__image">
+                    <img th:src="@{/images/alps.jpeg}" alt="Альпы - горнолыжные курорты" class="winter-destination-card__img">
+                </div>
+                <div class="winter-destination-card__content">
+                    <h3 class="winter-destination-card__title">Альпы</h3>
+                    <p class="winter-destination-card__description">
+                        Легендарные горнолыжные курорты Швейцарии, Австрии и Франции.
+                    </p>
+                    <div class="winter-destination-card__tags">
+                        <span class="winter-tag">🎿 Горные лыжи</span>
+                        <span class="winter-tag">🏰 Замки</span>
+                    </div>
+                </div>
+            </div>
+            <div class="winter-destination-card">
+                <div class="winter-destination-card__image">
+                    <img th:src="@{/images/siRnie.jpeg}" alt="Скандинавия - северное сияние" class="winter-destination-card__img">
+                </div>
+                <div class="winter-destination-card__content">
+                    <h3 class="winter-destination-card__title">Скандинавия</h3>
+                    <p class="winter-destination-card__description">
+                        Северное сияние, ледяные отели и собачьи упряжки в Норвегии и Финляндии.
+                    </p>
+                    <div class="winter-destination-card__tags">
+                        <span class="winter-tag">🌌 Аврора</span>
+                        <span class="winter-tag">❄️ Лёд</span>
+                    </div>
+                </div>
+            </div>
+            <div class="winter-destination-card">
+                <div class="winter-destination-card__image">
+                    <img th:src="@{/images/city.jpeg}" alt="Рождественские города" class="winter-destination-card__img">
+                </div>
+                <div class="winter-destination-card__content">
+                    <h3 class="winter-destination-card__title">Рождественские города</h3>
+                    <p class="winter-destination-card__description">
+                        Прага, Вена, Таллин — волшебная атмосфера рождественских ярмарок.
+                    </p>
+                    <div class="winter-destination-card__tags">
+                        <span class="winter-tag">🎄 Ярмарки</span>
+                        <span class="winter-tag">🍷 Глинтвейн</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="winter-cta">
+        <div class="winter-cta__content">
+            <h2 class="winter-cta__title">Готовы к зимнему приключению?</h2>
+            <p class="winter-cta__description">
+                Присоединяйтесь к тысячам путешественников, которые уже планируют свои 
+                незабываемые зимние каникулы с TravelPlanner.
+            </p>
+            <div class="winter-cta__actions">
+                <a th:href="@{/register}" sec:authorize="!isAuthenticated()" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" class="winter-button winter-button--glow">
+                    <span class="winter-button__icon">🚀</span>
+                    Начать бесплатно
+                </a>
+                <a th:href="@{/routes}" class="winter-button winter-button--outline">
+                    <span class="winter-button__icon">🔍</span>
+                    Посмотреть примеры
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Доступ запрещён')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card">
+        <h2>Доступ запрещён</h2>
+        <p class="muted" th:text="${error}">Недостаточно прав для выполнения операции</p>
+        <div style="margin-top:10px">
+            <a th:href="@{/}">На главную</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Кабинет планировщика')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card card--hero">
+        <h2 class="page-title">Кабинет планировщика</h2>
+        <div class="muted" style="margin-top:6px">
+            Управляйте маршрутами, смотрите бронирования ваших маршрутов и актуальную информацию по контенту.
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Мои маршруты</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Создание, редактирование и управление вашими маршрутами.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/routes(myRoutes=true)}">Список</a>
+                    <a class="btn btn--outline" th:href="@{/routes/new}">Создать</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Каталог маршрутов</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Просмотр всех маршрутов с поиском и фильтрацией.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/routes}">Открыть каталог</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Бронирования моих маршрутов</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Список бронирований по маршрутам, которые вы создали.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/bookings/my-routes}">Открыть</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Профиль</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Личные данные и настройки аккаунта.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/profile}">Открыть профиль</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

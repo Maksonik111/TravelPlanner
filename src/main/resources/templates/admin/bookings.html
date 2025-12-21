@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Все бронирования')}" ></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card">
+        <div class="toolbar">
+            <div>
+                <h2 class="page-title">Все бронирования</h2>
+                <div class="muted" style="margin-top:6px">
+                    Просмотр и управление всеми бронированиями в системе.
+                </div>
+            </div>
+            <div class="actions">
+                <a class="btn btn--outline" th:href="@{/admin}">← Назад в админку</a>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flash}"></div>
+
+        <div class="toolbar" style="margin-top:12px">
+            <div class="muted">Фильтр по статусу:</div>
+            <div class="actions">
+                <a class="btn btn--outline" th:classappend="${statusFilter == null} ? ' btn--success' : ''" th:href="@{/admin/bookings}">Все</a>
+                <a class="btn btn--outline"
+                   th:each="s : ${statuses}"
+                   th:text="${s.name()}"
+                   th:classappend="${statusFilter != null and statusFilter.name() == s.name()} ? ' btn--success' : ''"
+                   th:href="@{/admin/bookings(status=${s.name()})}">
+                    STATUS
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" th:if="${#lists.isEmpty(bookings)}">
+        <div class="muted">Бронирований пока нет.</div>
+    </div>
+
+    <div class="card" th:each="b : ${bookings}">
+        <div class="toolbar">
+            <div>
+                <h3 style="margin:0">Бронирование #<span th:text="${b.id}"></span></h3>
+                <div class="muted" style="margin-top:6px">
+                    <span class="badge" th:text="${b.status}">СТАТУС</span>
+                    <span class="badge" th:text="${#temporals.format(b.bookedAt, 'dd.MM.yyyy HH:mm')}">date</span>
+                </div>
+            </div>
+            <div class="actions">
+                <form th:if="${b.status.name() != 'CONFIRMED'}" th:action="@{/admin/bookings/{id}/delete(id=${b.id})}" method="post" onsubmit="return confirm('Удалить бронирование?');">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <button class="btn btn--danger" type="submit">Удалить</button>
+                </form>
+                <span class="muted" th:if="${b.status.name() == 'CONFIRMED'}">Оплачено — редактирование/удаление запрещено</span>
+            </div>
+        </div>
+
+        <div style="margin-top:8px">
+            <div>
+                Пользователь: <b th:text="${b.user.username}"></b>
+            </div>
+            <div>
+                Маршрут: <a th:href="@{/routes/{id}(id=${b.route.id})}" th:text="${b.route.title}"></a>
+                <span class="muted">(создатель: <b th:text="${b.route.createdBy.username}"></b>)</span>
+            </div>
+            <div class="muted" th:if="${b.route.location != null}">
+                Локация: <span th:text="${b.route.location}"></span>
+            </div>
+        </div>
+
+        <div class="toolbar" style="margin-top:12px" th:if="${b.status.name() != 'CONFIRMED'}">
+            <div class="muted">Сменить статус:</div>
+            <div class="actions">
+                <form th:action="@{/admin/bookings/{id}/status(id=${b.id})}" method="post" style="display:inline">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <input type="hidden" name="status" value="PENDING"/>
+                    <button class="btn btn--outline" type="submit" th:disabled="${b.status.name() == 'PENDING'}">В ОЖИДАНИИ</button>
+                </form>
+                <form th:action="@{/admin/bookings/{id}/status(id=${b.id})}" method="post" style="display:inline">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <input type="hidden" name="status" value="CONFIRMED"/>
+                    <button class="btn btn--success" type="submit" th:disabled="${b.status.name() == 'CONFIRMED'}">ОПЛАЧЕНО</button>
+                </form>
+                <form th:action="@{/admin/bookings/{id}/status(id=${b.id})}" method="post" style="display:inline">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <input type="hidden" name="status" value="COMPLETED"/>
+                    <button class="btn" type="submit" th:disabled="${b.status.name() == 'COMPLETED'}">ЗАВЕРШЕНО</button>
+                </form>
+                <form th:action="@{/admin/bookings/{id}/status(id=${b.id})}" method="post" style="display:inline">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <input type="hidden" name="status" value="CANCELLED"/>
+                    <button class="btn btn--danger" type="submit" th:disabled="${b.status.name() == 'CANCELLED'}">ОТКЛОНЕНО</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Панель администратора')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card card--hero">
+        <h2 class="page-title">Панель администратора</h2>
+        <div class="muted" style="margin-top:6px">
+            Управляйте пользователями, модерируйте маршруты и отзывы, следите за порядком в системе.
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Пользователи</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Роли, блокировка и удаление пользователей.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/admin/users}">Открыть</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Модерация</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Проверка контента со статусом <b>В ОЖИДАНИИ</b>.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/admin/routes}">Маршруты</a>
+                    <a class="btn" th:href="@{/admin/reviews}">Отзывы</a>
+                    <a class="btn" th:href="@{/admin/bookings}">Все бронирования</a>
+                    <a class="btn btn--outline" th:href="@{/routes}">Все маршруты</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Planner-функции</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Быстрый доступ к планам, маршрутам и бронированиям.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/routes/new}">Создать маршрут</a>
+                    <a class="btn btn--outline" th:href="@{/routes(myRoutes=true)}">Мои маршруты</a>
+                    <a class="btn btn--outline" th:href="@{/plans}">Мои планы</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Профиль</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Личные данные администратора.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/profile}">Открыть</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

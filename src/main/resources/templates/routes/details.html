@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head th:replace="~{fragments/layout :: head('Маршрут')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card" th:if="${success}">
+        <div class="alert alert-success" th:text="${success}"></div>
+    </div>
+    <div class="card" th:if="${error}">
+        <div class="alert alert-error" th:text="${error}"></div>
+    </div>
+
+    <div class="grid route-details-grid">
+        <div class="route-info-container">
+            <div class="card route-card">
+                <div class="route-content">
+                    <h2 th:text="${route.title}">Маршрут</h2>
+                    <div class="muted">
+                        <span class="badge" th:text="${route.location}">Локация</span>
+                        <span class="badge" th:text="${route.durationDays + ' дней'}">Длительность</span>
+                        <span class="badge" th:text="${route.price + ' ₽'}">Цена</span>
+                    </div>
+                    <p th:text="${route.description}"></p>
+                </div>
+
+                <div class="route-actions">
+                    <div style="margin-top:12px">
+                        <form sec:authorize="isAuthenticated()" th:action="@{/routes/{id}/favorite(id=${route.id})}" method="post" style="display:inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="link-button">
+                                <span th:if="${isFavorite}">★ Удалить из избранного</span>
+                                <span th:unless="${isFavorite}">☆ Добавить в избранное</span>
+                            </button>
+                        </form>
+                        <span class="muted" sec:authorize="isAuthenticated()">|</span>
+                        <a th:href="@{/reviews/route/{id}(id=${route.id})}" sec:authorize="isAuthenticated()">Отзывы и рейтинг</a>
+                        <span class="muted" sec:authorize="!isAuthenticated()">Войдите, чтобы видеть отзывы, оставлять оценку и бронировать.</span>
+                    </div>
+
+                    <div style="margin-top:12px" sec:authorize="isAuthenticated()">
+                        <form th:action="@{/bookings}" method="post" style="display:inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <input type="hidden" name="routeId" th:value="${route.id}"/>
+                            <button type="submit">Забронировать маршрут</button>
+                        </form>
+                        <span class="muted">|</span>
+                        <a th:href="@{/bookings}">Мои бронирования</a>
+                        <span class="muted">|</span>
+                        <a th:href="@{/plans/new(routeId=${route.id})}" sec:authorize="hasAnyRole('TRAVELER','PLANNER','ADMIN')">Составить план и сгенерировать ИИ-маршрут</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div class="card map-card">
+                <h3>Карта</h3>
+                <div id="map" class="map"></div>
+                <div class="muted" style="margin-top:8px">
+                    Координаты маршрута: <span th:text="${route.coordinates}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:inline="javascript">
+    // coordinates хранится как "lat,lon" (иногда пользователи вводят с пробелами/через ';')
+    const coordStrRaw = /*[[${route.coordinates}]]*/ '';
+
+    // дефолт (Москва) — чтобы карта не была пустой, если координат нет
+    let lat = 55.751244, lon = 37.618423;
+
+    const coordStr = (coordStrRaw || '').toString().trim().replace(';', ',');
+    if (coordStr.includes(',')) {
+        const parts = coordStr.split(',').map(p => p.trim());
+        const maybeLat = parseFloat(parts[0]);
+        const maybeLon = parseFloat(parts[1]);
+        if (!Number.isNaN(maybeLat) && !Number.isNaN(maybeLon)) {
+            lat = maybeLat;
+            lon = maybeLon;
+        }
+    }
+
+    const map = L.map('map').setView([lat, lon], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const popupText = coordStrRaw ? ('Местоназначение: ' + coordStrRaw) : 'Координаты не заданы';
+    L.marker([lat, lon]).addTo(map).bindPopup(popupText).openPopup();
+</script>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

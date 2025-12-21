@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editMode} ? 'Редактировать отзыв' : 'Оставить отзыв')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card">
+        <h2 th:text="${editMode} ? 'Редактировать отзыв' : 'Оставить отзыв'">Оставить отзыв</h2>
+        <form th:action="${editMode} ? @{/reviews/{id}(id=${review.id})} : @{/reviews}" method="post" class="grid">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <input type="hidden" name="routeId" th:value="${routeId}"/>
+
+            <div class="col-6">
+                <label>Рейтинг</label>
+                <select name="rating" required>
+                    <option value="" disabled th:selected="${review.rating == null}">Выберите оценку</option>
+                    <option value="1" th:selected="${review.rating != null and review.rating == 1}">1 — плохо</option>
+                    <option value="2" th:selected="${review.rating != null and review.rating == 2}">2</option>
+                    <option value="3" th:selected="${review.rating != null and review.rating == 3}">3</option>
+                    <option value="4" th:selected="${review.rating != null and review.rating == 4}">4</option>
+                    <option value="5" th:selected="${review.rating != null and review.rating == 5}">5 — отлично</option>
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label>Комментарий</label>
+                <textarea name="comment" rows="4" placeholder="Ваш отзыв..." th:text="${review.comment}"></textarea>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" th:text="${editMode} ? 'Сохранить' : 'Отправить'">Отправить</button>
+                <a th:href="@{/reviews/route/{id}(id=${routeId})}" style="margin-left:10px">Отмена</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

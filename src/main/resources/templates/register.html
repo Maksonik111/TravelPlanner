@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Регистрация')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card card--hero" style="max-width:720px; margin: 40px auto;">
+        <div class="toolbar">
+            <div>
+                <h2 class="page-title">Регистрация</h2>
+                <div class="muted" style="margin-top:6px">Создайте аккаунт путешественника, чтобы бронировать маршруты, оплачивать и оставлять отзывы.</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div th:if="${error}" class="alert alert-error" style="margin-top:14px" th:text="${error}"></div>
+        <div th:if="${success}" class="alert alert-success" style="margin-top:14px" th:text="${success}"></div>
+
+        <form th:action="@{/register}" method="post" class="grid" style="margin-top:14px">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+            <div class="col-6">
+                <label for="username">Имя пользователя *</label>
+                <input id="username" type="text" name="username" minlength="3" autocomplete="username" required/>
+            </div>
+            <div class="col-6">
+                <label for="email">Email *</label>
+                <input id="email" type="email" name="email" autocomplete="email" required/>
+            </div>
+
+            <div class="col-12">
+                <label for="fullName">Полное имя *</label>
+                <input id="fullName" type="text" name="fullName" autocomplete="name" required/>
+            </div>
+
+            <div class="col-6">
+                <label for="password">Пароль *</label>
+                <input id="password" type="password" name="password" minlength="6" autocomplete="new-password" required/>
+            </div>
+            <div class="col-6">
+                <label for="confirmPassword">Подтверждение пароля *</label>
+                <input id="confirmPassword" type="password" name="confirmPassword" minlength="6" autocomplete="new-password" required/>
+                <div class="muted" style="margin-top:6px">Проверка совпадения выполняется на сервере.</div>
+            </div>
+
+            <div class="col-12">
+                <div class="actions">
+                    <button class="btn" type="submit">Зарегистрироваться</button>
+                    <a class="btn btn--outline" th:href="@{/login}">Уже есть аккаунт? Войти</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head th:replace="~{fragments/layout :: head('Мои планы')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card">
+        <div class="toolbar">
+            <div>
+                <h2 class="page-title">Мои планы</h2>
+                <div class="muted" style="margin-top:6px">Планы путешествия по выбранным маршрутам.</div>
+            </div>
+            <div class="actions">
+                <a class="btn" sec:authorize="hasAnyRole('TRAVELER','PLANNER','ADMIN')" th:href="@{/plans/new}">+ Создать план</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" th:if="${#lists.isEmpty(plans)}">
+        <div class="muted">Планов пока нет.</div>
+    </div>
+
+    <div class="card" th:each="p : ${plans}">
+        <h3 style="margin:0">
+            <a th:href="@{/plans/{id}(id=${p.id})}">
+                План #<span th:text="${p.id}"></span>
+            </a>
+        </h3>
+        <div class="muted">
+            <span class="badge" th:text="${p.route.title}">Маршрут</span>
+            <span class="badge" th:text="${p.dateStart + ' — ' + p.dateEnd}">Даты</span>
+            <span class="badge" th:text="${p.durationInDays + ' дней'}">Длительность</span>
+        </div>
+        <div class="actions" style="margin-top:12px">
+            <a class="btn btn--outline" th:href="@{/routes/{id}(id=${p.route.id})}">Открыть маршрут</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('План')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card">
+        <h2>План #<span th:text="${plan.id}"></span></h2>
+        <div class="muted">
+            <span class="badge" th:text="${plan.route.title}">Маршрут</span>
+            <span class="badge" th:text="${plan.dateStart + ' — ' + plan.dateEnd}">Даты</span>
+            <span class="badge" th:text="${plan.durationInDays + ' дней'}">Длительность</span>
+        </div>
+
+        <div style="margin-top:10px">
+            <a th:href="@{/routes/{id}(id=${plan.route.id})}">Открыть маршрут</a>
+            <span class="muted">|</span>
+            <a th:href="@{/bookings}">Мои бронирования</a>
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.08); margin: 16px 0"/>
+
+        <h3>Детали плана</h3>
+
+        <!-- Красивый рендер ИИ-плана -->
+        <div th:if="${aiPlan != null}" class="card" style="margin-top:10px">
+            <div class="plan-hero">
+                <div>
+                    <h3 class="plan-hero__title" th:text="${aiPlan.title}">Маршрут</h3>
+                    <div class="muted" th:text="${aiPlan.description}">Краткое описание</div>
+                </div>
+                <div class="plan-hero__meta">
+                    <span class="badge" th:text="${'Бюджет: ' + aiPlan.estimatedBudget}"></span>
+                </div>
+            </div>
+
+            <div class="plan-days" style="margin-top:12px">
+                <div class="plan-day" th:each="d : ${aiPlan.dailyPlans}">
+                    <div class="plan-day__head">
+                        <div class="plan-day__num" th:text="${'День ' + d.day}">День 1</div>
+                        <div class="muted" th:if="${d.notes != null && !#strings.isEmpty(d.notes)}" th:text="${d.notes}">Совет по дню</div>
+                    </div>
+
+                    <div class="grid" style="margin-top:10px">
+                        <div class="col-4">
+                            <div class="slot">
+                                <div class="slot__title">Утро</div>
+                                <div class="slot__item" th:each="a : ${d.morning}">
+                                    <div class="slot__name" th:text="${a.name}">Название</div>
+                                    <div class="muted" th:text="${a.description}">Описание</div>
+                                    <div class="slot__tags">
+                                        <span class="chip" th:if="${a.category != null}" th:text="${a.category}">category</span>
+                                        <span class="chip" th:if="${a.estimatedTime != null}" th:text="${a.estimatedTime}">1-2 часа</span>
+                                        <span class="chip" th:if="${a.priceRange != null}" th:text="${a.priceRange}">low</span>
+                                    </div>
+                                </div>
+                                <div class="muted" th:if="${d.morning == null || #lists.isEmpty(d.morning)}">—</div>
+                            </div>
+                        </div>
+
+                        <div class="col-4">
+                            <div class="slot">
+                                <div class="slot__title">День</div>
+                                <div class="slot__item" th:each="a : ${d.afternoon}">
+                                    <div class="slot__name" th:text="${a.name}">Название</div>
+                                    <div class="muted" th:text="${a.description}">Описание</div>
+                                    <div class="slot__tags">
+                                        <span class="chip" th:if="${a.category != null}" th:text="${a.category}">category</span>
+                                        <span class="chip" th:if="${a.estimatedTime != null}" th:text="${a.estimatedTime}">1-2 часа</span>
+                                        <span class="chip" th:if="${a.priceRange != null}" th:text="${a.priceRange}">low</span>
+                                    </div>
+                                </div>
+                                <div class="muted" th:if="${d.afternoon == null || #lists.isEmpty(d.afternoon)}">—</div>
+                            </div>
+                        </div>
+
+                        <div class="col-4">
+                            <div class="slot">
+                                <div class="slot__title">Вечер</div>
+                                <div class="slot__item" th:each="a : ${d.evening}">
+                                    <div class="slot__name" th:text="${a.name}">Название</div>
+                                    <div class="muted" th:text="${a.description}">Описание</div>
+                                    <div class="slot__tags">
+                                        <span class="chip" th:if="${a.category != null}" th:text="${a.category}">category</span>
+                                        <span class="chip" th:if="${a.estimatedTime != null}" th:text="${a.estimatedTime}">1-2 часа</span>
+                                        <span class="chip" th:if="${a.priceRange != null}" th:text="${a.priceRange}">low</span>
+                                    </div>
+                                </div>
+                                <div class="muted" th:if="${d.evening == null || #lists.isEmpty(d.evening)}">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${aiPlan.tips != null && !#lists.isEmpty(aiPlan.tips)}" style="margin-top:14px">
+                <h4 style="margin:0 0 8px 0">Общие советы</h4>
+                <ul class="list">
+                    <li th:each="t : ${aiPlan.tips}" th:text="${t}">Совет</li>
+                </ul>
+            </div>
+
+            <div th:if="${aiPlanParseError != null}" class="alert alert-error" style="margin-top:14px">
+                Не удалось красиво распарсить план ИИ: <span th:text="${aiPlanParseError}">ошибка</span>.
+                Ниже можно открыть сырой JSON.
+            </div>
+
+            <details style="margin-top:14px">
+                <summary class="muted" style="cursor:pointer">Показать сырой JSON</summary>
+                <pre class="code" style="white-space: pre-wrap; margin-top: 10px" th:text="${planDetailsPretty != null ? planDetailsPretty : plan.details}">Нет деталей</pre>
+            </details>
+        </div>
+
+        <!-- если не JSON -->
+        <pre th:unless="${aiPlan != null}" class="card" style="white-space: pre-wrap; margin-top: 10px" th:text="${planDetailsPretty != null ? planDetailsPretty : plan.details}">Нет деталей</pre>
+
+        <div class="grid">
+            <div class="col-12">
+                <h3>Сгенерировать через ИИ</h3>
+                <form th:action="@{/plans/{id}/ai(id=${plan.id})}" method="post" class="grid">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                    <div class="col-12">
+                        <label>Интересы (через запятую)</label>
+                        <input name="interests" placeholder="музеи, архитектура, еда, природа"/>
+                    </div>
+
+                    <div class="col-6">
+                        <label>Темп</label>
+                        <select name="travelPace">
+                            <option value="normal" selected>Обычный</option>
+                            <option value="slow">Спокойный</option>
+                            <option value="fast">Быстрый</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6">
+                        <label>Бюджет</label>
+                        <select name="budget">
+                            <option value="medium" selected>Средний</option>
+                            <option value="low">Низкий</option>
+                            <option value="high">Высокий</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6">
+                        <label>С детьми</label>
+                        <select name="withKids">
+                            <option value="">Неважно</option>
+                            <option value="yes">Да</option>
+                            <option value="no">Нет</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6">
+                        <label>Передвижение</label>
+                        <select name="mobility">
+                            <option value="walk" selected>Пешком</option>
+                            <option value="public-transport">Общественный транспорт</option>
+                            <option value="car">Авто</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label>Пожелания по еде</label>
+                        <input name="foodPreferences" placeholder="вегетарианское, халяль, без глютена…"/>
+                    </div>
+
+                    <div class="col-12">
+                        <label>Дополнительные пожелания (свободный текст)</label>
+                        <input name="freeText" placeholder="хочу побольше прогулок, меньше музеев, бюджетно…"/>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit">Сгенерировать</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <div th:if="${canEdit}" style="margin-top:16px">
+            <a th:href="@{/plans/{id}/edit(id=${plan.id})}">Редактировать</a>
+            <span class="muted">|</span>
+            <form th:action="@{/plans/{id}/delete(id=${plan.id})}" method="post" style="display:inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="danger">Удалить план</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

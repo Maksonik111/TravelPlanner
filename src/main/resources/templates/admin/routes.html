@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Модерация маршрутов')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card">
+        <div class="toolbar">
+            <div>
+                <h2 class="page-title">Маршруты</h2>
+                <div class="muted" style="margin-top:6px">Здесь отображаются все маршруты. Можно фильтровать по статусу.</div>
+            </div>
+            <div class="actions">
+                <a class="btn btn--outline" th:href="@{/admin}">← Назад в админку</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div th:replace="~{fragments/layout :: flash}"></div>
+
+        <div class="toolbar" style="margin-top:12px">
+            <div class="muted">Фильтр по статусу:</div>
+            <div class="actions">
+                <a class="btn btn--outline" th:classappend="${statusFilter == null} ? ' btn--success' : ''" th:href="@{/admin/routes}">Все</a>
+                <a class="btn btn--outline"
+                   th:each="s : ${statuses}"
+                   th:text="${s.name()}"
+                   th:classappend="${statusFilter != null and statusFilter.name() == s.name()} ? ' btn--success' : ''"
+                   th:href="@{/admin/routes(status=${s.name()})}">
+                    STATUS
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" th:if="${#lists.isEmpty(routes)}">
+        <div class="muted">Маршрутов пока нет.</div>
+    </div>
+
+    <div class="card" th:each="r : ${routes}">
+        <div class="muted">
+            <span class="badge" th:text="${'ID #' + r.id}">ID</span>
+            <span class="badge" th:text="${r.createdBy.username}">creator</span>
+            <span class="badge" th:text="${r.location}">location</span>
+            <span class="badge" th:text="${r.price + ' ₽'}">price</span>
+            <span class="badge" th:text="${r.durationDays + ' дней'}">duration</span>
+        </div>
+
+        <h3 style="margin-top:10px">
+            <a th:href="@{/routes/{id}(id=${r.id})}" th:text="${r.title}">Маршрут</a>
+        </h3>
+        <p th:text="${r.description}"></p>
+
+        <div class="actions" style="margin-top:12px">
+            <a class="btn btn--outline" th:href="@{/admin/routes/{id}/edit(id=${r.id})}">Редактировать</a>
+
+            <form th:if="${r.status.name() == 'PENDING'}" th:action="@{/admin/routes/{id}/approve(id=${r.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn--success" type="submit">Одобрить</button>
+            </form>
+            <form th:if="${r.status.name() == 'PENDING'}" th:action="@{/admin/routes/{id}/reject(id=${r.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn--danger" type="submit">Отклонить</button>
+            </form>
+
+            <form th:action="@{/admin/routes/{id}/delete(id=${r.id})}" method="post" onsubmit="return confirm('Удалить маршрут?');">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn--danger" type="submit">Удалить</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

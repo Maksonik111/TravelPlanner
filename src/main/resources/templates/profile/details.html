@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Профиль')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card">
+        <div class="toolbar">
+            <div>
+                <h2 class="page-title">Личный профиль</h2>
+                <div class="muted" style="margin-top:6px">Роль: <span class="badge" th:text="${user.role.displayName}"></span></div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <form th:action="@{/profile/update}" method="post" class="grid">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+            <div class="col-12">
+                <label for="username">Имя пользователя (нельзя изменить)</label>
+                <input id="username" type="text" th:value="${user.username}" disabled/>
+            </div>
+
+            <div class="col-6">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" th:value="${user.email}" required/>
+            </div>
+
+            <div class="col-6">
+                <label for="fullName">Полное имя</label>
+                <input id="fullName" name="fullName" type="text" th:value="${user.fullName}" required/>
+            </div>
+
+            <div class="col-12">
+                <div class="actions">
+                    <button class="btn" type="submit">Сохранить изменения</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="toolbar">
+            <div>
+                <h3 class="card__title">Смена пароля</h3>
+                <div class="muted card__subtitle">Рекомендуем использовать сложный пароль (8+ символов).</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <form th:action="@{/profile/change-password}" method="post" th:object="${changePasswordForm}" class="grid">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+            <div class="col-6">
+                <label for="oldPassword">Старый пароль</label>
+                <input id="oldPassword" name="oldPassword" type="password" required/>
+            </div>
+
+            <div class="col-6">
+                <label for="newPassword">Новый пароль</label>
+                <input id="newPassword" name="newPassword" type="password" required/>
+            </div>
+
+            <div class="col-12">
+                <div class="actions">
+                    <button class="btn btn--warning" type="submit">Сменить пароль</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

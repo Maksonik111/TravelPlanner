@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Кабинет путешественника')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="card card--hero">
+        <h2 class="page-title">Кабинет путешественника</h2>
+        <div class="muted" style="margin-top:6px">
+            Доступные действия: каталог и поиск маршрутов, избранное, бронирования и оплата, отзывы и оценки, профиль.
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Каталог маршрутов</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Смотрите маршруты, используйте поиск и фильтры по цене/локации.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/routes}">Открыть каталог</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Избранное</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Быстрый доступ к маршрутам, которые вы отметили звездочкой.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/routes(favorite=true)}">Открыть избранное</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">Мои бронирования</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Создавайте бронирования и подтверждайте оплатой.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/bookings}">Открыть бронирования</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h3 class="card__title">ИИ-планирование</h3>
+                <div class="muted card__subtitle card__subtitle--grow">Создайте план под выбранный маршрут и сгенерируйте подробный сценарий по вашим интересам.</div>
+                <div class="actions" style="margin-top:12px">
+                    <a class="btn" th:href="@{/plans}">Мои планы</a>
+                    <a class="btn btn--outline" th:href="@{/plans/new}" style="margin-left:8px">Создать план</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+        <div class="card" style="width: 100%; max-width: 500px;">
+            <h3 class="card__title">Профиль</h3>
+            <div class="muted card__subtitle">Обновляйте email и имя в профиле.</div>
+            <div class="actions" style="margin-top:12px">
+                <a class="btn" th:href="@{/profile}">Открыть профиль</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
