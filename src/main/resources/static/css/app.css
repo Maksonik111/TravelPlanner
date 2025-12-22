@@ -1,18 +1,18 @@
 :root {
-    /* New Year theme */
-    --bg: #07101d;
-    --panel: rgba(14, 28, 52, 0.82);
-    --panel-strong: rgba(14, 28, 52, 0.94);
-    --text: #eef3ff;
-    --muted: #b8c4f3;
-    --accent: #68d7ff;
-    --accent-2: #9bffb7;
-    --gold: #ffd56a;
-    --danger: #ff6b6b;
-    --success: #3ee38f;
+    /* Gray theme */
+    --bg: #f5f5f5;
+    --panel: rgba(240, 240, 240, 0.9);
+    --panel-strong: rgba(230, 230, 230, 0.95);
+    --text: #2a2a2a;
+    --muted: #666666;
+    --accent: #4a90e2;
+    --accent-2: #50c878;
+    --gold: #f4c542;
+    --danger: #e74c3c;
+    --success: #27ae60;
 
-    --border: rgba(255,255,255,0.10);
-    --shadow: 0 12px 30px rgba(0,0,0,0.25);
+    --border: rgba(0,0,0,0.10);
+    --shadow: 0 12px 30px rgba(0,0,0,0.15);
 
     --radius: 14px;
 }
@@ -28,12 +28,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-
-    background:
-            radial-gradient(900px 520px at 15% 0%, rgba(25, 60, 135, 0.65) 0%, var(--bg) 55%),
-            radial-gradient(700px 420px at 85% 10%, rgba(255, 213, 106, 0.18) 0%, transparent 60%),
-            radial-gradient(900px 520px at 70% 90%, rgba(104, 215, 255, 0.12) 0%, transparent 60%),
-            linear-gradient(180deg, #050a14 0%, #07101d 100%);
+    background: var(--bg);
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -54,7 +49,7 @@ a:hover { text-decoration: underline; }
     justify-content: space-between;
     gap: 16px;
     padding: 14px 16px;
-    background: linear-gradient(90deg, rgba(14, 28, 52, 0.95), rgba(18, 26, 51, 0.92));
+    background: rgba(255, 255, 255, 0.95);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -74,7 +69,7 @@ a:hover { text-decoration: underline; }
     bottom: -6px;
     height: 2px;
     border-radius: 999px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.28), transparent);
     transform: scaleX(0);
     transform-origin: center;
     transition: transform .2s ease;
@@ -104,7 +99,7 @@ a:hover { text-decoration: underline; }
 .footer {
     padding: 24px 16px;
     border-top: 1px solid var(--border);
-    background: rgba(10, 16, 34, 0.55);
+    background: rgba(200, 200, 200, 0.3);
     position: relative;
     z-index: 1;
     flex-shrink: 0;
@@ -127,8 +122,8 @@ a:hover { text-decoration: underline; }
 }
 
 .card--hero {
-    background: linear-gradient(135deg, rgba(104,215,255,0.14), rgba(255,213,106,0.10), rgba(155,255,183,0.10));
-    border: 1px solid rgba(255,255,255,0.14);
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(80, 200, 120, 0.1));
+    border: 1px solid rgba(0,0,0,0.1);
 }
 
 /* Используется в большинстве шаблонов (Система сетки) */
@@ -136,7 +131,6 @@ a:hover { text-decoration: underline; }
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: 12px;
-    /* Обеспечиваем, чтобы элементы сетки растягивались на всю высоту */
     align-items: stretch;
 }
 
@@ -154,8 +148,8 @@ input, select, textarea {
     width: 100%;
     padding: 10px 12px;
     border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.12);
-    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.9);
     color: var(--text);
 }
 
@@ -165,54 +159,54 @@ label { display: block; margin-bottom: 6px; color: var(--muted); }
 button {
     padding: 10px 14px;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.16);
-    background: linear-gradient(180deg, rgba(104,215,255,0.20), rgba(104,215,255,0.12));
-    color: var(--text);
+    border: 1px solid rgba(0,0,0,0.15);
+    background: linear-gradient(180deg, rgba(74, 144, 226, 0.8), rgba(74, 144, 226, 0.6));
+    color: white;
     cursor: pointer;
     transition: transform .08s ease, filter .2s ease, border-color .2s ease;
 }
 
-button:hover { filter: brightness(1.06); border-color: rgba(255,255,255,0.22); }
+button:hover { filter: brightness(1.06); border-color: rgba(0,0,0,0.25); }
 button:active { transform: translateY(1px); }
 
 button.danger {
-    background: linear-gradient(180deg, rgba(255,107,107,0.22), rgba(255,107,107,0.12));
-    border-color: rgba(255,107,107,0.32);
+    background: linear-gradient(180deg, rgba(231, 76, 60, 0.8), rgba(231, 76, 60, 0.6));
+    border-color: rgba(231, 76, 60, 0.4);
 }
 
 button.success {
-    background: linear-gradient(180deg, rgba(62,227,143,0.22), rgba(62,227,143,0.12));
-    border-color: rgba(62,227,143,0.30);
+    background: linear-gradient(180deg, rgba(39, 174, 96, 0.8), rgba(39, 174, 96, 0.6));
+    border-color: rgba(39, 174, 96, 0.4);
 }
 
 .badge.success {
-    color: rgba(62,227,143,0.95);
-    border-color: rgba(62,227,143,0.35);
-    background: rgba(62,227,143,0.10);
+    color: rgba(39, 174, 96, 0.95);
+    border-color: rgba(39, 174, 96, 0.35);
+    background: rgba(39, 174, 96, 0.10);
 }
 
 /* Используется в шаблонах со списками (например, routes/list.html, admin/users.html) */
 .table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid rgba(255,255,255,0.10);
+    border: 1px solid rgba(0,0,0,0.10);
     border-radius: 14px;
     overflow: hidden;
-    background: rgba(0,0,0,0.14);
+    background: rgba(255,255,255,0.8);
 }
 .table th, .table td {
     padding: 12px 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
     vertical-align: top;
 }
 .table th {
     text-align: left;
     font-weight: 650;
-    color: var(--muted);
-    background: rgba(0,0,0,0.22);
+    color: var(--text);
+    background: rgba(200, 200, 200, 0.3);
 }
 .table tr:hover td {
-    background: rgba(104,215,255,0.06);
+    background: rgba(74, 144, 226, 0.1);
 }
 
 /* Используется в шаблонах для вывода сообщений (например, после сохранения формы) */
@@ -221,24 +215,23 @@ button.success {
     border-radius: 12px;
     border: 1px solid var(--border);
     margin: 12px 0;
-    background: rgba(0,0,0,0.20);
+    background: rgba(200, 200, 200, 0.3);
     box-shadow: var(--shadow);
 }
 
 .alert-success {
-    border-color: rgba(62,227,143,0.25);
-    background: rgba(62,227,143,0.10);
+    border-color: rgba(39, 174, 96, 0.25);
+    background: rgba(39, 174, 96, 0.10);
 }
 
 .alert-error {
-    border-color: rgba(255,107,107,0.28);
-    background: rgba(255,107,107,0.10);
+    border-color: rgba(231, 76, 60, 0.28);
+    background: rgba(231, 76, 60, 0.10);
 }
 
-/* helper to keep older templates working */
 .alert-danger {
-    border-color: rgba(255,107,107,0.28);
-    background: rgba(255,107,107,0.10);
+    border-color: rgba(231, 76, 60, 0.28);
+    background: rgba(231, 76, 60, 0.10);
 }
 
 /* Используется в шаблонах для статусов и мета-информации */
@@ -246,16 +239,16 @@ button.success {
     display: inline-block;
     padding: 4px 8px;
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid rgba(0,0,0,0.14);
     color: var(--muted);
-    background: rgba(0,0,0,0.18);
+    background: rgba(200, 200, 200, 0.3);
 }
 
 /* Используется в routes/details.html и plans/details.html (Карта) */
 .map {
     height: 380px;
     border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid rgba(0,0,0,0.12);
     overflow: hidden;
 }
 
@@ -268,14 +261,14 @@ button.success {
     padding: 60px 40px;
     border-radius: 24px;
     background: linear-gradient(135deg, 
-        rgba(104, 215, 255, 0.15) 0%, 
-        rgba(155, 255, 183, 0.10) 30%, 
-        rgba(255, 213, 106, 0.08) 70%, 
-        rgba(104, 215, 255, 0.12) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+        rgba(74, 144, 226, 0.1) 0%, 
+        rgba(80, 200, 120, 0.08) 30%, 
+        rgba(244, 197, 66, 0.06) 70%, 
+        rgba(74, 144, 226, 0.08) 100%);
+    border: 1px solid rgba(0,0,0,0.1);
     box-shadow: 
-        0 20px 60px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 20px 60px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
     overflow: hidden;
     z-index: 1;
 }
@@ -289,7 +282,7 @@ button.success {
     bottom: 0;
     background: radial-gradient(
         circle at 20% 80%, 
-        rgba(104, 215, 255, 0.1) 0%, 
+        rgba(74, 144, 226, 0.05) 0%, 
         transparent 50%
     );
     z-index: -1;
@@ -311,12 +304,12 @@ button.success {
     display: block;
     font-size: 3.5rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #68d7ff, #9bffb7, #ffd56a);
+    background: linear-gradient(135deg, #4a90e2, #50c878, #f4c542);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: 8px;
-    text-shadow: 0 4px 20px rgba(104, 215, 255, 0.3);
+    text-shadow: 0 4px 20px rgba(74, 144, 226, 0.2);
 }
 
 .winter-title__sub {
@@ -364,26 +357,26 @@ button.success {
 }
 
 .winter-button--primary {
-    background: linear-gradient(135deg, #68d7ff, #4a9fff);
-    color: #07101d;
-    border-color: rgba(104, 215, 255, 0.5);
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+    color: white;
+    border-color: rgba(74, 144, 226, 0.5);
 }
 
 .winter-button--primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(104, 215, 255, 0.4);
+    box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
     text-decoration: none;
 }
 
 .winter-button--secondary {
-    background: linear-gradient(135deg, #9bffb7, #6bff9b);
-    color: #07101d;
-    border-color: rgba(155, 255, 183, 0.5);
+    background: linear-gradient(135deg, #50c878, #3da862);
+    color: white;
+    border-color: rgba(80, 200, 120, 0.5);
 }
 
 .winter-button--secondary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(155, 255, 183, 0.4);
+    box-shadow: 0 8px 25px rgba(80, 200, 120, 0.3);
     text-decoration: none;
 }
 
@@ -394,30 +387,30 @@ button.success {
 }
 
 .winter-button--outline:hover {
-    background: rgba(104, 215, 255, 0.1);
+    background: rgba(74, 144, 226, 0.1);
     transform: translateY(-2px);
     text-decoration: none;
 }
 
 .winter-button--glow {
-    background: linear-gradient(135deg, #ffd56a, #ffb347);
-    color: #07101d;
-    border-color: rgba(255, 213, 106, 0.5);
+    background: linear-gradient(135deg, #f4c542, #e6b52e);
+    color: white;
+    border-color: rgba(244, 197, 66, 0.5);
     animation: pulse-glow 2s infinite;
 }
 
 @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(255, 213, 106, 0.5); }
-    50% { box-shadow: 0 0 30px rgba(255, 213, 106, 0.8); }
+    0%, 100% { box-shadow: 0 0 20px rgba(244, 197, 66, 0.4); }
+    50% { box-shadow: 0 0 30px rgba(244, 197, 66, 0.6); }
 }
 
 .winter-button--glow:hover {
     transform: translateY(-2px);
     animation: none;
-    box-shadow: 0 8px 30px rgba(255, 213, 106, 0.6);
+    box-shadow: 0 8px 30px rgba(244, 197, 66, 0.5);
 }
 
-/* Снежинки*/
+/* Снежинки - заменяем на нейтральные иконки */
 .winter-hero__decorations {
     position: absolute;
     top: 0;
@@ -430,9 +423,9 @@ button.success {
 
 .snowflake {
     position: absolute;
-    color: rgba(255, 255, 255, 0.8);
+    color: #000000;
     font-size: 1.5rem;
-    opacity: 0.7;
+    opacity: 0.8;
     animation: float 6s infinite ease-in-out;
 }
 
@@ -461,7 +454,7 @@ button.success {
     display: block;
     width: 80px;
     height: 4px;
-    background: linear-gradient(90deg, #68d7ff, #9bffb7);
+    background: linear-gradient(90deg, #4a90e2, #50c878);
     margin: 16px auto;
     border-radius: 2px;
 }
@@ -485,8 +478,8 @@ button.success {
 
 .winter-feature-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-    border-color: rgba(104, 215, 255, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    border-color: rgba(74, 144, 226, 0.3);
 }
 
 .winter-feature-card__icon {
@@ -525,7 +518,7 @@ button.success {
 
 .winter-destination-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
 
 .winter-destination-card__image {
@@ -572,8 +565,8 @@ button.success {
     display: inline-block;
     padding: 6px 12px;
     border-radius: 20px;
-    background: rgba(104, 215, 255, 0.1);
-    border: 1px solid rgba(104, 215, 255, 0.3);
+    background: rgba(74, 144, 226, 0.1);
+    border: 1px solid rgba(74, 144, 226, 0.3);
     color: var(--accent);
     font-size: 0.9rem;
 }
@@ -581,13 +574,13 @@ button.success {
 /* Призыв к действию */
 .winter-cta {
     background: linear-gradient(135deg, 
-        rgba(104, 215, 255, 0.1),
-        rgba(155, 255, 183, 0.1),
-        rgba(255, 213, 106, 0.1));
+        rgba(74, 144, 226, 0.08),
+        rgba(80, 200, 120, 0.06),
+        rgba(244, 197, 66, 0.05));
     border-radius: 24px;
     padding: 60px 40px;
     text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(0,0,0,0.1);
     margin: 60px 0;
 }
 
@@ -612,7 +605,7 @@ button.success {
     flex-wrap: wrap;
 }
 
-/* Анимированные снежинки */
+/* Анимированные снежинки - заменяем на нейтральные точки */
 .snowflakes-container {
     position: fixed;
     top: 0;
@@ -625,7 +618,7 @@ button.success {
 
 .snowflake-animated {
     position: absolute;
-    color: rgba(255, 255, 255, 0.9);
+    color: #000000;
     font-size: 1.2rem;
     opacity: 0;
     animation: falling 15s linear infinite;
@@ -704,6 +697,7 @@ button.success {
         align-items: center;
     }
 }
+
 /* ================================= */
 /* 3. UI (единый дизайн) - Дополнительные компоненты */
 
@@ -724,7 +718,7 @@ button.success {
 
 .divider {
     height: 1px;
-    background: rgba(255,255,255,0.10);
+    background: rgba(0,0,0,0.10);
     margin: 14px 0;
 }
 
@@ -736,9 +730,9 @@ button.success {
     gap: 8px;
     padding: 10px 14px;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.16);
-    background: linear-gradient(180deg, rgba(104,215,255,0.20), rgba(104,215,255,0.12));
-    color: var(--text);
+    border: 1px solid rgba(0,0,0,0.15);
+    background: linear-gradient(180deg, rgba(74, 144, 226, 0.8), rgba(74, 144, 226, 0.6));
+    color: white;
     cursor: pointer;
     text-decoration: none;
     font: inherit;
@@ -748,7 +742,7 @@ button.success {
 
 .btn:hover {
     filter: brightness(1.06);
-    border-color: rgba(255,255,255,0.22);
+    border-color: rgba(0,0,0,0.25);
     text-decoration: none;
 }
 
@@ -756,22 +750,22 @@ button.success {
 
 .btn--outline {
     background: transparent;
-    border-color: rgba(104,215,255,0.55);
+    border-color: rgba(74, 144, 226, 0.6);
     color: var(--accent);
 }
 
 .btn--outline:hover {
-    background: rgba(104,215,255,0.10);
+    background: rgba(74, 144, 226, 0.1);
 }
 
 .btn--danger {
-    background: linear-gradient(180deg, rgba(255,107,107,0.22), rgba(255,107,107,0.12));
-    border-color: rgba(255,107,107,0.32);
+    background: linear-gradient(180deg, rgba(231, 76, 60, 0.8), rgba(231, 76, 60, 0.6));
+    border-color: rgba(231, 76, 60, 0.4);
 }
 
 .btn--success {
-    background: linear-gradient(180deg, rgba(62,227,143,0.22), rgba(62,227,143,0.12));
-    border-color: rgba(62,227,143,0.30);
+    background: linear-gradient(180deg, rgba(39, 174, 96, 0.8), rgba(39, 174, 96, 0.6));
+    border-color: rgba(39, 174, 96, 0.4);
 }
 
 .btn--sm { padding: 8px 10px; border-radius: 10px; font-size: .92rem; }
@@ -783,13 +777,13 @@ button.success {
     gap: 8px;
     padding: 10px 14px;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.16);
+    border: 1px solid rgba(0,0,0,0.15);
     cursor: pointer;
     text-decoration: none;
     font: inherit;
     line-height: 1.1;
     transition: transform .08s ease, filter .2s ease, border-color .2s ease;
-    color: var(--text);
+    color: white;
     background: transparent;
 }
 
@@ -803,12 +797,12 @@ button.success {
 }
 
 /* маппинг на наши градиенты */
-.btn-primary { background: linear-gradient(180deg, rgba(104,215,255,0.20), rgba(104,215,255,0.12)); }
-.btn-danger { background: linear-gradient(180deg, rgba(255,107,107,0.22), rgba(255,107,107,0.12)); border-color: rgba(255,107,107,0.32); }
-.btn-success { background: linear-gradient(180deg, rgba(62,227,143,0.22), rgba(62,227,143,0.12)); border-color: rgba(62,227,143,0.30); }
-.btn-warning { background: linear-gradient(180deg, rgba(255,213,106,0.20), rgba(255,213,106,0.10)); border-color: rgba(255,213,106,0.28); }
-.btn-outline-dark { background: transparent; border-color: rgba(255,255,255,0.18); color: var(--text); }
-.btn-outline-primary { background: transparent; border-color: rgba(104,215,255,0.55); color: var(--accent); }
+.btn-primary { background: linear-gradient(180deg, rgba(74, 144, 226, 0.8), rgba(74, 144, 226, 0.6)); }
+.btn-danger { background: linear-gradient(180deg, rgba(231, 76, 60, 0.8), rgba(231, 76, 60, 0.6)); border-color: rgba(231, 76, 60, 0.4); }
+.btn-success { background: linear-gradient(180deg, rgba(39, 174, 96, 0.8), rgba(39, 174, 96, 0.6)); border-color: rgba(39, 174, 96, 0.4); }
+.btn-warning { background: linear-gradient(180deg, rgba(244, 197, 66, 0.8), rgba(244, 197, 66, 0.6)); border-color: rgba(244, 197, 66, 0.4); }
+.btn-outline-dark { background: transparent; border-color: rgba(0,0,0,0.2); color: var(--text); }
+.btn-outline-primary { background: transparent; border-color: rgba(74, 144, 226, 0.6); color: var(--accent); }
 
 .btn-sm { padding: 8px 10px; border-radius: 10px; font-size: .92rem; }
 
@@ -816,22 +810,22 @@ button.success {
     width: 100%;
     padding: 10px 12px;
     border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.12);
-    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.9);
     color: var(--text);
 }
 .form-select-sm { padding: 8px 10px; font-size: .92rem; }
 
 .badge--success, .badge.bg-success {
-    color: rgba(62,227,143,0.95);
-    border-color: rgba(62,227,143,0.35);
-    background: rgba(62,227,143,0.10);
+    color: rgba(39, 174, 96, 0.95);
+    border-color: rgba(39, 174, 96, 0.35);
+    background: rgba(39, 174, 96, 0.10);
 }
 
 .badge--danger, .badge.bg-danger {
-    color: rgba(255,107,107,0.95);
-    border-color: rgba(255,107,107,0.35);
-    background: rgba(255,107,107,0.10);
+    color: rgba(231, 76, 60, 0.95);
+    border-color: rgba(231, 76, 60, 0.35);
+    background: rgba(231, 76, 60, 0.10);
 }
 
 .page-title {
@@ -846,14 +840,15 @@ button.success {
     margin-top: 8px;
 }
 
-/* Добавляем flex-grow: 1 для подзаголовка, чтобы он занимал все доступное пространство,
-   выталкивая блок .actions вниз, обеспечивая симметрию кнопок. */
 .card__subtitle--grow {
     flex-grow: 1;
 }
 
 .hero {
     padding: 26px;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.05), rgba(80, 200, 120, 0.03));
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 16px;
 }
 
 .hero__title {
@@ -920,8 +915,8 @@ button.success {
     align-items: flex-start;
     padding: 14px 14px;
     border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.10);
-    background: linear-gradient(135deg, rgba(104,215,255,0.10), rgba(155,255,183,0.08), rgba(255,213,106,0.06));
+    border: 1px solid rgba(0,0,0,0.1);
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.08), rgba(80, 200, 120, 0.06), rgba(244, 197, 66, 0.05));
 }
 
 .plan-hero__title {
@@ -944,10 +939,10 @@ button.success {
 }
 
 .plan-day {
-    border: 1px solid rgba(255,255,255,0.10);
+    border: 1px solid rgba(0,0,0,0.1);
     border-radius: 16px;
     padding: 12px;
-    background: rgba(0,0,0,0.12);
+    background: rgba(200, 200, 200, 0.2);
 }
 
 .plan-day__head {
@@ -963,10 +958,10 @@ button.success {
 }
 
 .slot {
-    border: 1px solid rgba(255,255,255,0.10);
+    border: 1px solid rgba(0,0,0,0.1);
     border-radius: 14px;
     padding: 12px;
-    background: rgba(0,0,0,0.10);
+    background: rgba(200, 200, 200, 0.15);
     height: 100%;
 }
 
@@ -977,7 +972,7 @@ button.success {
 }
 
 .slot__item {
-    border-top: 1px dashed rgba(255,255,255,0.12);
+    border-top: 1px dashed rgba(0,0,0,0.12);
     padding-top: 10px;
     margin-top: 10px;
 }
@@ -1006,8 +1001,8 @@ button.success {
     align-items: center;
     padding: 4px 8px;
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(0,0,0,0.16);
+    border: 1px solid rgba(0,0,0,0.14);
+    background: rgba(200, 200, 200, 0.2);
     color: var(--muted);
     font-size: 0.88rem;
 }
@@ -1020,8 +1015,8 @@ button.success {
 
 /* Общий стиль для блоков кода */
 .code {
-    background: rgba(0,0,0,0.25);
-    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(200, 200, 200, 0.3);
+    border: 1px solid rgba(0,0,0,0.1);
     border-radius: 12px;
     padding: 12px;
     overflow: auto;
